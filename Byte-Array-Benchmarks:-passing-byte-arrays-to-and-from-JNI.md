@@ -40,4 +40,9 @@ This part presents the performance of passing byte array data to native method f
 * **passKeyAsUnsafe** - byte buffer is passed as address to off-heap memory allocated with sun.misc.Unsafe outside of the benchmark
 * **passKeyAsUnsafeWithAllocate** - byte buffer is allocated using sun.misc.Unsafe and passed as address to memory
 
+# Results
+
+## ByteArrayFromNativeBenchmark
+
+### Byte array with 10 bytes
 
