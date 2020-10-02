@@ -3,8 +3,8 @@ The benchmarks were done to improve performance of getting values for keys via J
 # Environment
 Benchmarks were run on Windows 10 Home with Intel(R) Core(™) i7-6700K CPU with 4 cores and clock speed of 4GHz. The JVM version was as follows:
 
-> openjdk version "11.0.8" 2020-07-14
-> OpenJDK Runtime Environment (build 11.0.8+10-post-Ubuntu-0ubuntu118.04.1)
+> openjdk version "11.0.8" 2020-07-14<br />
+> OpenJDK Runtime Environment (build 11.0.8+10-post-Ubuntu-0ubuntu118.04.1)<br />
 > OpenJDK 64-Bit Server VM (build 11.0.8+10-post-Ubuntu-0ubuntu118.04.1, mixed mode)
 
 # Methodology
