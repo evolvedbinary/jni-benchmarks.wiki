@@ -42,6 +42,8 @@ This part presents the performance of passing byte array data to native method f
 
 # Results
 
+Results for all approaches per byte array size were plotted with error as vertical segment.
+
 ## ByteArrayFromNativeBenchmark
 
 ### Byte array with 10 bytes
@@ -99,3 +101,13 @@ For getting 128 bytes arrays, passKeyAsUnsafe seems to be slightly better than t
 [[images/ByteArrayToNativeBenchmark/fig512.png]]
 
 See “Byte array with 128 bytes” above.
+
+# Word on errors
+
+The charts show results' errors as vertical segments. It is noticed that outliers usually have bigger errors, which leads to the conclusion that these samples should be discarded.
+The methods with more outliers or rather with samples that are more scattered along y axis (time) should be treated as less stable and possibly more affected by JVM or system state.
+
+# Conclusions
+In the case of getting native byte array through native Java method the fastest approach depends on array size. For small arrays, allocating a byte array in Java and using GetPrimitiveArrayCritical JNI function and memcpy to write to the array seems the best option. The same method, but using SetByteArrayRegion seems to be almost as good together with using sun.misc.Unsafe to allocate the memory and memcpy to write to it. For bigger arrays, using sun.misc.Unsafe and memcpy becomes the better choice. For arrays with 16 kilobytes both sun.misc.Unsafe and direct ByteArray are almost equally good.<br />
+Benchmarks for reading byte arrays from different sources could be performed to better measure and compare sun.misc.Unsafe fitness for getting byte arrays.<br />
+In the case of passing native byte array to native Java method the fastest approach also depends on array size, but to a lesser degree. The results are also more unstable across benchmarking runs. For smaller arrays the results seem to favor getting data from a Java byte array using GetPrimitiveArrayCritical. For larger arrays (over 512) passing a byte array in memory allocated by sun.misc.Unsafe seems better. At the same time if overhead of copying data from a Java byte array to off-heap memory is taken into account, then sun.misc.Unsafe is a worse option.
