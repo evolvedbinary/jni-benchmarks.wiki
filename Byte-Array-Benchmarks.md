@@ -47,3 +47,55 @@ This part presents the performance of passing byte array data to native method f
 ### Byte array with 10 bytes
 
 [[images/ByteArrayFromNativeBenchmark/fig10.png]]
+
+For getting 10 bytes arrays, preallocatedGetByteArrayWithGetPrimitiveArrayCritical proved to be the fastest method, just slightly better than unsafeAllocatedGetByteArray and preallocatedGetByteArray.
+
+### Byte array with 50 bytes
+
+[[images/ByteArrayFromNativeBenchmark/fig50.png]]
+
+For getting 50 bytes arrays, preallocatedGetByteArrayWithGetPrimitiveArrayCritical, unsafeAllocatedGetByteArray and preallocatedGetByteArray.seems to be equally fast.
+
+### Byte array with 512 bytes
+
+[[images/ByteArrayFromNativeBenchmark/fig512.png]]
+
+For getting 512 bytes arrays, unsafeAllocatedGetByteArray proved to be the best method with directBufferGetByteArray being second.
+
+### Byte array with 1024 bytes
+
+[[images/ByteArrayFromNativeBenchmark/fig1024.png]]
+
+See “Byte array with 512 bytes” above.
+
+### Byte array with 4096 bytes
+
+[[images/ByteArrayFromNativeBenchmark/fig4096.png]]
+
+See “Byte array with 512 bytes” above.
+
+### Byte array with 16384 bytes
+
+[[images/ByteArrayFromNativeBenchmark/fig16384.png]]
+
+For getting 16384 bytes arrays, unsafeAllocatedGetByteArray and directBufferGetByteArray are significantly better than the rest methods. Also, the difference between their performances seems to be less significant. Approach from unsafeAllocatedGetByteArray is slightly better.
+
+## ByteArrayToNativeBenchmark
+
+### Byte array with 38 bytes
+
+[[images/ByteArrayToNativeBenchmark/fig38.png]]
+
+For getting 38 bytes arrays, passKeyAsUnsafe, passKeyAsUnsafeWithAllocate, passKeyAsByteArrayCritical and passKeyAsDirectByteBuffer has all similarly good performance. passKeyAsByteArray is slightly worse and passKeyAsDirectByteBufferWithAllocate is significantly worse than the other methods.
+
+### Byte array with 128 bytes
+
+[[images/ByteArrayToNativeBenchmark/fig128.png]]
+
+For getting 128 bytes arrays, passKeyAsUnsafe seems to be slightly better than the other methods.
+
+### Byte array with 512 bytes
+
+[[images/ByteArrayToNativeBenchmark/fig512.png]]
+
+See “Byte array with 128 bytes” above.
