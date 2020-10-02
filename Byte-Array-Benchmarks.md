@@ -46,3 +46,4 @@ This part presents the performance of passing byte array data to native method f
 
 ### Byte array with 10 bytes
 
+[[images/ByteArrayFromNativeBenchmark/fig10.png]]
